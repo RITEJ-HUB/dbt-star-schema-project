@@ -1,8 +1,0 @@
-snapshots:
-  - name: customers_snapshot
-    relation: ref('customers_base')
-    config:
-      unique_key: customer_id
-      strategy: check
-      check_cols:
-        - city
