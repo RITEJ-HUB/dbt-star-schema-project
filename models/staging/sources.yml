@@ -1,0 +1,8 @@
+
+version: 2
+
+sources:
+  - name: superstore_raw
+    schema: raw
+    tables:
+      - name: superstore_data
