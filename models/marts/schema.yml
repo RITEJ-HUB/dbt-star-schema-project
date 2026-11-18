@@ -32,37 +32,43 @@ models:
         data_tests:
           - not_null
           - relationships:
-              to: ref('dim_customer')
-              field: customer_key
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
       - name: product_key
         data_tests:
           - not_null
           - relationships:
-              to: ref('dim_product')
-              field: product_key
+              arguments:
+                to: ref('dim_product')
+                field: product_key
       - name: geography_key
         data_tests:
           - not_null
           - relationships:
-              to: ref('dim_geography')
-              field: geography_key
+              arguments:
+                to: ref('dim_geography')
+                field: geography_key
       - name: ship_mode_key
         data_tests:
           - not_null
           - relationships:
-              to: ref('dim_ship_mode')
-              field: ship_mode_key
+              arguments:
+                to: ref('dim_ship_mode')
+                field: ship_mode_key
       - name: order_date_key
         data_tests:
           - not_null
           - relationships:
-              to: ref('dim_date')
-              field: date_key
+              arguments:
+                to: ref('dim_date')
+                field: date_key
       - name: ship_date_key
         data_tests:
           - not_null
           - relationships:
-              to: ref('dim_date')
-              field: date_key
+              arguments:
+                to: ref('dim_date')
+                field: date_key
       - name: sales
         data_tests: [not_null]
