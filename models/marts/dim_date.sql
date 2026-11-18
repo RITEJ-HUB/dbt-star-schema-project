@@ -1,0 +1,18 @@
+{{ config(materialized='table') }}
+with bounds as (
+    select
+        least(min(order_date), min(ship_date))    as d_min,
+        greatest(max(order_date), max(ship_date)) as d_max
+    from {{ ref('stg_superstore') }}
+)
+select
+    to_char(d, 'YYYYMMDD')::int  as date_key,
+    d::date                      as full_date,
+    extract(year from d)::int    as year,
+    extract(quarter from d)::int as quarter,
+    extract(month from d)::int   as month,
+    to_char(d, 'FMMonth')        as month_name,
+    extract(day from d)::int     as day,
+    to_char(d, 'FMDay')          as day_name
+from bounds,
+     generate_series(bounds.d_min, bounds.d_max, interval '1 day') as d
