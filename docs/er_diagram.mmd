@@ -21,10 +21,13 @@ erDiagram
         numeric discount "rate, non-additive"
     }
     DIM_CUSTOMER {
-        text customer_key PK
+        text customer_key PK "md5 of customer_id + valid_from"
         text customer_id "business key"
         text customer_name
-        text segment
+        text segment "tracked by SCD2"
+        date valid_from
+        date valid_to
+        boolean is_current
     }
     DIM_PRODUCT {
         text product_key PK "md5 of product_id + product_name"
