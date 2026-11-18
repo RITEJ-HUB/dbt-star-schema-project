@@ -9,4 +9,4 @@ SELECT DISTINCT ON (customer_id)
     state,
     region
 FROM {{ ref('stg_superstore') }}
-ORDER BY customer_id, order_date DESC
+ORDER BY customer_id, order_date DESC, row_id DESC

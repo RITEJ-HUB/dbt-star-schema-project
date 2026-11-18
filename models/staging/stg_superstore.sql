@@ -2,7 +2,7 @@
 {{ config(materialized='view') }}
 
 SELECT
-    NULLIF(TRIM("Row ID"), '')::INTEGER AS row_id,
+    NULLIF(TRIM("Row ID"::TEXT), '')::INTEGER AS row_id,
     TRIM("Order ID") AS order_id,
     "Order Date" AS order_date,
     "Ship Date" AS ship_date,
@@ -23,8 +23,7 @@ SELECT
     "Quantity" AS quantity,
     "Discount" AS discount,
     "Profit" AS profit
-FROM {{ source('superstore_raw', 'superstore_data') }}
-
+FROM {{ ref('raw_superstore') }}
 /*What this model does:
 - Renames the 21 columns to consistent names such as order_date, customer_id, and product_name.
 - Removes unnecessary spaces around text values.
