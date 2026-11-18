@@ -1,3 +1,4 @@
+
 {% snapshot customers_snapshot %}
 
 {{

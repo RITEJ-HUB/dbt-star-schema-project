@@ -2,10 +2,13 @@
 # Name your project! Project names should contain only lowercase characters
 # and underscores. A good package name should reflect your organization's
 # name or the intended use of these models
+
+
+# name or the intended use of these models
 name: 'soa_bdt_project'
 version: '1.0.0'
 
-# This setting configures which "profile" dbt uses for this project.
+# This setting configures which profile dbt uses for this project.
 profile: 'soa_bdt_project'
 
 # These configurations specify where dbt should look for different types of files.
@@ -31,6 +34,5 @@ clean-targets:         # directories to be removed by `dbt clean`
 # files using the `{{ config(...) }}` macro.
 models:
   soa_bdt_project:
-    # Config indicated by + and applies to all files under models/example/
     example:
       +materialized: view

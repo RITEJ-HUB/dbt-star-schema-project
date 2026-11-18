@@ -1,3 +1,4 @@
+
 {{ config(materialized='view') }}
 
 SELECT DISTINCT ON (customer_id)
