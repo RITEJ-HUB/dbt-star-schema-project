@@ -6,4 +6,4 @@ select distinct on ("Customer ID")
     "State"         as state,
     "Region"        as region
 from {{ ref('raw_superstore') }}
-order by "Customer ID"
+order by "Customer ID", "Row ID"
