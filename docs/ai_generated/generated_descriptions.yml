@@ -1,0 +1,255 @@
+version: 2
+
+models:
+  - name: dim_customer
+    columns:
+      - name: customer_key
+        description: "Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
+      - name: customer_id
+        description: "Column of type text."
+      - name: customer_name
+        description: "Column of type text."
+      - name: segment
+        description: "Column of type text."
+      - name: valid_from
+        description: "Column of type date."
+      - name: valid_to
+        description: "Column of type date."
+      - name: is_current
+        description: "Column of type boolean."
+  - name: dim_date
+    columns:
+      - name: date_key
+        description: "Column of type integer. Must never be empty (not_null test). Each value must appear only once (unique test)."
+      - name: full_date
+        description: "Column of type date."
+      - name: year
+        description: "Column of type integer."
+      - name: quarter
+        description: "Column of type integer."
+      - name: month
+        description: "Column of type integer."
+      - name: month_name
+        description: "Column of type text."
+      - name: day
+        description: "Column of type integer."
+      - name: day_name
+        description: "Column of type text."
+  - name: dim_geography
+    columns:
+      - name: geography_key
+        description: "Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
+      - name: country
+        description: "Column of type text."
+      - name: state
+        description: "Column of type text."
+      - name: city
+        description: "Column of type text."
+      - name: postal_code
+        description: "Column of type text."
+      - name: region
+        description: "Column of type text."
+  - name: dim_product
+    columns:
+      - name: product_key
+        description: "Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
+      - name: product_id
+        description: "Column of type text."
+      - name: product_name
+        description: "Column of type text."
+      - name: category
+        description: "Column of type text."
+      - name: sub_category
+        description: "Column of type text."
+  - name: dim_ship_mode
+    columns:
+      - name: ship_mode_key
+        description: "Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
+      - name: ship_mode
+        description: "Column of type text."
+  - name: fact_sales
+    columns:
+      - name: row_id
+        description: "Column of type integer. Must never be empty (not_null test). Each value must appear only once (unique test)."
+      - name: order_id
+        description: "Column of type text. Must never be empty (not_null test)."
+      - name: customer_key
+        description: "Column of type text. Must never be empty (not_null test). Every value must exist in `dim_customer`.`customer_key` (relationships test)."
+      - name: product_key
+        description: "Column of type text. Must never be empty (not_null test). Every value must exist in `dim_product`.`product_key` (relationships test)."
+      - name: geography_key
+        description: "Column of type text. Must never be empty (not_null test). Every value must exist in `dim_geography`.`geography_key` (relationships test)."
+      - name: ship_mode_key
+        description: "Column of type text. Must never be empty (not_null test). Every value must exist in `dim_ship_mode`.`ship_mode_key` (relationships test)."
+      - name: order_date_key
+        description: "Column of type integer. Must never be empty (not_null test). Every value must exist in `dim_date`.`date_key` (relationships test)."
+      - name: ship_date_key
+        description: "Column of type integer. Must never be empty (not_null test). Every value must exist in `dim_date`.`date_key` (relationships test)."
+      - name: sales
+        description: "Column of type double precision. Must never be empty (not_null test)."
+      - name: quantity
+        description: "Column of type integer."
+      - name: discount
+        description: "Column of type double precision."
+      - name: profit
+        description: "Column of type double precision."
+  - name: data_quality_superstore
+    columns:
+      - name: total_lignes
+        description: "Column of type bigint."
+      - name: sales_nulles
+        description: "Column of type bigint."
+      - name: quantites_nulles
+        description: "Column of type bigint."
+      - name: remises_nulles
+        description: "Column of type bigint."
+      - name: profits_nuls
+        description: "Column of type bigint."
+      - name: lignes_incompletes
+        description: "Column of type bigint."
+  - name: raw_superstore
+    columns:
+      - name: Row ID
+        description: "Column of type integer."
+      - name: Order ID
+        description: "Column of type text."
+      - name: Order Date
+        description: "Column of type text."
+      - name: Ship Date
+        description: "Column of type text."
+      - name: Ship Mode
+        description: "Column of type text."
+      - name: Customer ID
+        description: "Column of type text."
+      - name: Customer Name
+        description: "Column of type text."
+      - name: Segment
+        description: "Column of type text."
+      - name: Country
+        description: "Column of type text."
+      - name: City
+        description: "Column of type text."
+      - name: State
+        description: "Column of type text."
+      - name: Postal Code
+        description: "Column of type integer."
+      - name: Region
+        description: "Column of type text."
+      - name: Product ID
+        description: "Column of type text."
+      - name: Category
+        description: "Column of type text."
+      - name: Sub-Category
+        description: "Column of type text."
+      - name: Product Name
+        description: "Column of type text."
+      - name: Sales
+        description: "Column of type double precision."
+      - name: Quantity
+        description: "Column of type integer."
+      - name: Discount
+        description: "Column of type double precision."
+      - name: Profit
+        description: "Column of type double precision."
+  - name: dim_customers
+    columns:
+      - name: customer_key
+        description: "Column of type text."
+      - name: valid_from
+        description: "Column of type timestamp without time zone."
+      - name: valid_to
+        description: "Column of type timestamp without time zone."
+      - name: is_current
+        description: "Column of type boolean."
+      - name: customer_id
+        description: "Column of type text."
+      - name: customer_name
+        description: "Column of type text."
+      - name: segment
+        description: "Column of type text."
+      - name: city
+        description: "Column of type text."
+      - name: state
+        description: "Column of type text."
+      - name: region
+        description: "Column of type text."
+  - name: customers_base
+    columns:
+      - name: customer_id
+        description: "Column of type text."
+      - name: customer_name
+        description: "Column of type text."
+      - name: segment
+        description: "Column of type text."
+      - name: city
+        description: "Column of type text."
+      - name: state
+        description: "Column of type text."
+      - name: region
+        description: "Column of type text."
+  - name: customers_snapshot
+    columns:
+      - name: customer_id
+        description: "Column of type text."
+      - name: customer_name
+        description: "Column of type text."
+      - name: segment
+        description: "Column of type text."
+      - name: city
+        description: "Column of type text."
+      - name: state
+        description: "Column of type text."
+      - name: region
+        description: "Column of type text."
+      - name: dbt_scd_id
+        description: "Column of type text."
+      - name: dbt_updated_at
+        description: "Column of type timestamp without time zone."
+      - name: dbt_valid_from
+        description: "Column of type timestamp without time zone."
+      - name: dbt_valid_to
+        description: "Column of type timestamp without time zone."
+  - name: stg_superstore
+    columns:
+      - name: row_id
+        description: "Unique row identifier Column of type integer. Must never be empty (not_null test). Each value must appear only once (unique test)."
+      - name: order_id
+        description: "Column of type text. Must never be empty (not_null test)."
+      - name: order_date
+        description: "Column of type date. Must never be empty (not_null test)."
+      - name: customer_id
+        description: "Column of type text. Must never be empty (not_null test)."
+      - name: product_id
+        description: "Column of type text. Must never be empty (not_null test)."
+      - name: segment
+        description: "Column of type text. Checked by the accepted_values test."
+      - name: ship_mode
+        description: "Column of type text. Checked by the accepted_values test."
+      - name: region
+        description: "Column of type text. Checked by the accepted_values test."
+      - name: sales
+        description: "Column of type double precision."
+      - name: quantity
+        description: "Column of type integer."
+      - name: ship_date
+        description: "Column of type date."
+      - name: customer_name
+        description: "Column of type text."
+      - name: country
+        description: "Column of type text."
+      - name: city
+        description: "Column of type text."
+      - name: state
+        description: "Column of type text."
+      - name: postal_code
+        description: "Column of type text."
+      - name: category
+        description: "Column of type text."
+      - name: sub_category
+        description: "Column of type text."
+      - name: product_name
+        description: "Column of type text."
+      - name: discount
+        description: "Column of type double precision."
+      - name: profit
+        description: "Column of type double precision."
