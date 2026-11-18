@@ -1,0 +1,57 @@
+erDiagram
+    DIM_CUSTOMER ||--o{ FACT_SALES : "customer_key"
+    DIM_PRODUCT ||--o{ FACT_SALES : "product_key"
+    DIM_GEOGRAPHY ||--o{ FACT_SALES : "geography_key"
+    DIM_SHIP_MODE ||--o{ FACT_SALES : "ship_mode_key"
+    DIM_DATE ||--o{ FACT_SALES : "order_date_key (role: order date)"
+    DIM_DATE ||--o{ FACT_SALES : "ship_date_key (role: ship date)"
+
+    FACT_SALES {
+        int row_id PK "grain: one row per order line"
+        text order_id "degenerate dimension"
+        text customer_key FK
+        text product_key FK
+        text geography_key FK
+        text ship_mode_key FK
+        int order_date_key FK
+        int ship_date_key FK
+        numeric sales "additive"
+        int quantity "additive"
+        numeric profit "additive"
+        numeric discount "rate, non-additive"
+    }
+    DIM_CUSTOMER {
+        text customer_key PK
+        text customer_id "business key"
+        text customer_name
+        text segment
+    }
+    DIM_PRODUCT {
+        text product_key PK "md5 of product_id + product_name"
+        text product_id
+        text product_name
+        text category
+        text sub_category
+    }
+    DIM_GEOGRAPHY {
+        text geography_key PK
+        text country
+        text state
+        text city
+        text postal_code
+        text region
+    }
+    DIM_SHIP_MODE {
+        text ship_mode_key PK
+        text ship_mode
+    }
+    DIM_DATE {
+        int date_key PK "YYYYMMDD"
+        date full_date
+        int year
+        int quarter
+        int month
+        text month_name
+        int day
+        text day_name
+    }

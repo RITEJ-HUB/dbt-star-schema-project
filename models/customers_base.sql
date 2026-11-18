@@ -1,9 +1,12 @@
-select distinct on ("Customer ID")
-    "Customer ID"   as customer_id,
-    "Customer Name" as customer_name,
-    "Segment"       as segment,
-    "City"          as city,
-    "State"         as state,
-    "Region"        as region
-from {{ ref('raw_superstore') }}
-order by "Customer ID", "Row ID"
+
+{{ config(materialized='view') }}
+
+SELECT DISTINCT ON (customer_id)
+    customer_id,
+    customer_name,
+    segment,
+    city,
+    state,
+    region
+FROM {{ ref('stg_superstore') }}
+ORDER BY customer_id, order_date DESC, row_id DESC

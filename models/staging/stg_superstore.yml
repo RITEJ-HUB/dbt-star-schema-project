@@ -1,0 +1,41 @@
+
+version: 2
+
+models:
+  - name: stg_superstore
+    description: "Cleaned and standardized Superstore order data"
+
+    columns:
+      - name: row_id
+        description: "Unique row identifier"
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        data_tests:
+          - not_null
+
+      - name: order_date
+        data_tests:
+          - not_null
+
+      - name: customer_id
+        data_tests:
+          - not_null
+
+      - name: product_id
+        data_tests:
+          - not_null
+
+      - name: sales
+    
+
+      - name: quantity
+   
+
+
+#etape 15  Creer des tests pour le modele staging
+#a quoi servent ces tests 
+#-not_null : verifie que la colonne ne contient pas de valeur NULL.
+ #unique : verifie que chaque row_id apparait une seule fois.

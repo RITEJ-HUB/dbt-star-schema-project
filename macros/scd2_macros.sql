@@ -12,18 +12,14 @@
     {%- endfor %}
 {% endmacro %}
 
-{% macro change_customer(customer_id, column, value) %}
-    {% set raw_cols = {'segment': 'Segment', 'city': 'City', 'state': 'State', 'region': 'Region'} %}
-    {% if column not in raw_cols %}
-        {{ exceptions.raise_compiler_error("Colonne non suivie : " ~ column) }}
-    {% endif %}
+{% macro change_customer(customer_id, new_segment) %}
     {% set sql %}
         update {{ ref('raw_superstore') }}
-        set "{{ raw_cols[column] }}" = '{{ value }}'
+        set "Segment" = '{{ new_segment }}'
         where "Customer ID" = '{{ customer_id }}'
     {% endset %}
     {% do run_query(sql) %}
-    {% do log("✅ " ~ customer_id ~ " : " ~ column ~ " -> " ~ value, info=True) %}
+    {% do log("✅ " ~ customer_id ~ " : Segment -> " ~ new_segment, info=true) %}
 {% endmacro %}
 
 {% macro show_history(customer_id) %}
