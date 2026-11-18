@@ -4,8 +4,8 @@
 SELECT
     NULLIF(TRIM("Row ID"::TEXT), '')::INTEGER AS row_id,
     TRIM("Order ID") AS order_id,
-    "Order Date" AS order_date,
-    "Ship Date" AS ship_date,
+    TO_DATE(TRIM("Order Date"), 'MM/DD/YYYY') AS order_date,
+    TO_DATE(TRIM("Ship Date"), 'MM/DD/YYYY') AS ship_date,
     TRIM("Ship Mode") AS ship_mode,
     TRIM("Customer ID") AS customer_id,
     TRIM("Customer Name") AS customer_name,
