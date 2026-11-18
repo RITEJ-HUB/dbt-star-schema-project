@@ -5,7 +5,7 @@
       target_schema='snapshots',
       unique_key='customer_id',
       strategy='check',
-      check_cols=['segment']
+      check_cols=['segment', 'city', 'state', 'region']
     )
 }}
 
