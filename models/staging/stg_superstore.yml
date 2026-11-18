@@ -1,4 +1,3 @@
-
 version: 2
 
 models:
@@ -28,14 +27,24 @@ models:
         data_tests:
           - not_null
 
+      - name: segment
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Consumer', 'Corporate', 'Home Office']
+
+      - name: ship_mode
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Standard Class', 'Second Class', 'First Class', 'Same Day']
+
+      - name: region
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Central', 'East', 'South', 'West']
+
       - name: sales
-    
 
       - name: quantity
-   
-
-
-#etape 15  Creer des tests pour le modele staging
-#a quoi servent ces tests 
-#-not_null : verifie que la colonne ne contient pas de valeur NULL.
- #unique : verifie que chaque row_id apparait une seule fois.
