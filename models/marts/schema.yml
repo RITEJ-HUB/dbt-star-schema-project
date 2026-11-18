@@ -2,67 +2,149 @@ version: 2
 
 models:
   - name: dim_customer
+    description: "Customer dimension, built on the SCD Type 2 snapshot customers_snapshot. One row per version of a customer. Superstore has no real customer history, so the first version of each customer is backdated to 1900-01-01."
     columns:
       - name: customer_key
+        description: "Surrogate key of one customer version: md5 of customer_id and dbt_valid_from."
         data_tests: [not_null, unique]
+      - name: customer_id
+        description: "Business key of the customer, taken from the source (Customer ID)."
+      - name: customer_name
+        description: "Customer full name from the source."
+      - name: segment
+        description: "Customer segment (Consumer, Corporate or Home Office). This is the attribute tracked by the snapshot."
+      - name: valid_from
+        description: "Start date of this version. The first version of each customer is set to 1900-01-01."
+      - name: valid_to
+        description: "End date of this version, exclusive. The current version is set to 9999-12-31."
+      - name: is_current
+        description: "True for the latest version of the customer, false for closed versions."
+
   - name: dim_product
+    description: "Product dimension. One row per (product_id, product_name) pair, because 32 Product IDs carry two different names in the source."
     columns:
       - name: product_key
+        description: "Surrogate key: md5 of product_id and product_name."
         data_tests: [not_null, unique]
+      - name: product_id
+        description: "Product ID from the source. Not unique on its own."
+      - name: product_name
+        description: "Product name from the source."
+      - name: category
+        description: "Product category."
+      - name: sub_category
+        description: "Product sub-category."
+
   - name: dim_geography
+    description: "Geography dimension. One row per distinct combination of country, state, city, postal code and region. It describes where the sale happened."
     columns:
       - name: geography_key
+        description: "Surrogate key: md5 of country, state, city, postal_code and region."
         data_tests: [not_null, unique]
+      - name: country
+        description: "Country of the order."
+      - name: state
+        description: "State of the order."
+      - name: city
+        description: "City of the order."
+      - name: postal_code
+        description: "Postal code of the order, kept as text."
+      - name: region
+        description: "Sales region of the order."
+
   - name: dim_ship_mode
+    description: "Shipping mode dimension. One row per ship mode."
     columns:
       - name: ship_mode_key
+        description: "Surrogate key: md5 of ship_mode."
         data_tests: [not_null, unique]
+      - name: ship_mode
+        description: "Shipping mode name (for example Same Day, First Class, Second Class, Standard Class)."
+
   - name: dim_date
+    description: "Calendar dimension, one row per day from the first order date to the last ship date. Role-playing: used both as order date and as ship date."
     columns:
       - name: date_key
+        description: "Surrogate key as an integer in YYYYMMDD format."
         data_tests: [not_null, unique]
+      - name: full_date
+        description: "Calendar date."
+      - name: year
+        description: "Calendar year."
+      - name: quarter
+        description: "Calendar quarter (1 to 4)."
+      - name: month
+        description: "Month number (1 to 12)."
+      - name: month_name
+        description: "Month name."
+      - name: day
+        description: "Day of the month."
+      - name: day_name
+        description: "Day of the week name."
 
   - name: fact_sales
+    description: "Sales fact table. Grain: one row per order line (row_id). Incremental model keyed on row_id."
     columns:
       - name: row_id
+        description: "Identifier of the order line in the source. Defines the grain of the table."
         data_tests: [not_null, unique]
       - name: order_id
+        description: "Order identifier from the source. Degenerate dimension: it has no dimension table."
         data_tests: [not_null]
       - name: customer_key
+        description: "Foreign key to dim_customer: the customer version valid on the order date."
         data_tests:
           - not_null
           - relationships:
-              to: ref('dim_customer')
-              field: customer_key
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
       - name: product_key
+        description: "Foreign key to dim_product."
         data_tests:
           - not_null
           - relationships:
-              to: ref('dim_product')
-              field: product_key
+              arguments:
+                to: ref('dim_product')
+                field: product_key
       - name: geography_key
+        description: "Foreign key to dim_geography."
         data_tests:
           - not_null
           - relationships:
-              to: ref('dim_geography')
-              field: geography_key
+              arguments:
+                to: ref('dim_geography')
+                field: geography_key
       - name: ship_mode_key
+        description: "Foreign key to dim_ship_mode."
         data_tests:
           - not_null
           - relationships:
-              to: ref('dim_ship_mode')
-              field: ship_mode_key
+              arguments:
+                to: ref('dim_ship_mode')
+                field: ship_mode_key
       - name: order_date_key
+        description: "Foreign key to dim_date, role order date."
         data_tests:
           - not_null
           - relationships:
-              to: ref('dim_date')
-              field: date_key
+              arguments:
+                to: ref('dim_date')
+                field: date_key
       - name: ship_date_key
+        description: "Foreign key to dim_date, role ship date."
         data_tests:
           - not_null
           - relationships:
-              to: ref('dim_date')
-              field: date_key
+              arguments:
+                to: ref('dim_date')
+                field: date_key
       - name: sales
+        description: "Sales amount of the order line. Additive measure."
         data_tests: [not_null]
+      - name: quantity
+        description: "Number of units on the order line. Additive measure."
+      - name: discount
+        description: "Discount rate applied to the order line (for example 0.20). Non-additive: never sum it."
+      - name: profit
+        description: "Profit of the order line, negative when the line loses money. Additive measure."
