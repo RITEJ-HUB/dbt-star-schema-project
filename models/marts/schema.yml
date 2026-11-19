@@ -82,7 +82,7 @@ models:
       - name: day_name
         description: "Day of the week name."
 
-  - name: fact_sales
+  - name: fct_sales
     description: "Sales fact table. Grain: one row per order line (row_id). Incremental model keyed on row_id."
     columns:
       - name: row_id

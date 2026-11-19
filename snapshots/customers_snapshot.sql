@@ -10,6 +10,6 @@
 }}
 
 SELECT *
-FROM {{ ref('customers_base') }}
+FROM {{ ref('int_customers_base') }}
 
 {% endsnapshot %}
