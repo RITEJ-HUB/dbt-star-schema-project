@@ -1,12 +1,12 @@
 erDiagram
-    DIM_CUSTOMER ||--o{ FACT_SALES : "customer_key"
-    DIM_PRODUCT ||--o{ FACT_SALES : "product_key"
-    DIM_GEOGRAPHY ||--o{ FACT_SALES : "geography_key"
-    DIM_SHIP_MODE ||--o{ FACT_SALES : "ship_mode_key"
-    DIM_DATE ||--o{ FACT_SALES : "order_date_key (role: order date)"
-    DIM_DATE ||--o{ FACT_SALES : "ship_date_key (role: ship date)"
+    DIM_CUSTOMER ||--o{ fct_sales : "customer_key"
+    DIM_PRODUCT ||--o{ fct_sales : "product_key"
+    DIM_GEOGRAPHY ||--o{ fct_sales : "geography_key"
+    DIM_SHIP_MODE ||--o{ fct_sales : "ship_mode_key"
+    DIM_DATE ||--o{ fct_sales : "order_date_key (role: order date)"
+    DIM_DATE ||--o{ fct_sales : "ship_date_key (role: ship date)"
 
-    FACT_SALES {
+    fct_sales {
         int row_id PK "grain: one row per order line"
         text order_id "degenerate dimension"
         text customer_key FK
