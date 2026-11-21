@@ -1,10 +1,14 @@
 {% macro open_end_date() %}'9999-12-31'::timestamp{% endmacro %}
 
-{% macro scd2_columns(key_name='surrogate_key') %}
-    dbt_scd_id                                    as {{ key_name }},
-    dbt_valid_from                                as valid_from,
-    coalesce(dbt_valid_to, {{ open_end_date() }}) as valid_to,
-    (dbt_valid_to is null)                        as is_current
+{% macro scd2_columns(id_col='customer_id', key_name='customer_key') %}
+    md5({{ id_col }} || '||' || dbt_valid_from::text) as {{ key_name }},
+    case
+        when row_number() over (partition by {{ id_col }} order by dbt_valid_from) = 1
+        then date '1900-01-01'
+        else dbt_valid_from::date
+    end                                                  as valid_from,
+    coalesce(dbt_valid_to, {{ open_end_date() }})::date  as valid_to,
+    (dbt_valid_to is null)                               as is_current
 {% endmacro %}
 {% macro clean_text_cols(cols) %}
     {%- for c in cols %}
