@@ -24,8 +24,8 @@
 
 {% macro show_history(customer_id) %}
     {% set sql %}
-        select customer_id, segment, city, valid_from, valid_to, is_current
-        from {{ ref('dim_customers') }}
+        select customer_id, segment, valid_from, valid_to, is_current
+        from {{ ref('dim_customer') }}
         where customer_id = '{{ customer_id }}'
         order by valid_from
     {% endset %}
