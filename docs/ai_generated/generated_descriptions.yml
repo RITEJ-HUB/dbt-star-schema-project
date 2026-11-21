@@ -193,28 +193,6 @@ models:
         description: "Column of type text."
       - name: region
         description: "Column of type text."
-  - name: dim_customers
-    columns:
-      - name: customer_key
-        description: "Column of type text."
-      - name: valid_from
-        description: "Column of type timestamp without time zone."
-      - name: valid_to
-        description: "Column of type timestamp without time zone."
-      - name: is_current
-        description: "Column of type boolean."
-      - name: customer_id
-        description: "Column of type text."
-      - name: customer_name
-        description: "Column of type text."
-      - name: segment
-        description: "Column of type text."
-      - name: city
-        description: "Column of type text."
-      - name: state
-        description: "Column of type text."
-      - name: region
-        description: "Column of type text."
   - name: dim_customer
     columns:
       - name: customer_key

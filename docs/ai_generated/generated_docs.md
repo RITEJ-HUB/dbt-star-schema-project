@@ -134,21 +134,6 @@ _Generated only from manifest.json facts. Review before use._
 | `state` | Column of type text. |
 | `region` | Column of type text. |
 
-## dim_customers
-
-| Column | Description |
-|---|---|
-| `customer_key` | Column of type text. |
-| `valid_from` | Column of type timestamp without time zone. |
-| `valid_to` | Column of type timestamp without time zone. |
-| `is_current` | Column of type boolean. |
-| `customer_id` | Column of type text. |
-| `customer_name` | Column of type text. |
-| `segment` | Column of type text. |
-| `city` | Column of type text. |
-| `state` | Column of type text. |
-| `region` | Column of type text. |
-
 ## dim_customer
 
 | Column | Description |
