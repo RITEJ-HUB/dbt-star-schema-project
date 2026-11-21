@@ -179,20 +179,6 @@ models:
         description: "Discount rate applied to the order line (for example 0.20). Non-additive: never sum it. Column of type double precision."
       - name: profit
         description: "Profit of the order line, negative when the line loses money. Additive measure. Column of type double precision."
-  - name: int_customers_base
-    columns:
-      - name: customer_id
-        description: "Column of type text."
-      - name: customer_name
-        description: "Column of type text."
-      - name: segment
-        description: "Column of type text."
-      - name: city
-        description: "Column of type text."
-      - name: state
-        description: "Column of type text."
-      - name: region
-        description: "Column of type text."
   - name: dim_customer
     columns:
       - name: customer_key
@@ -209,6 +195,14 @@ models:
         description: "End date of this version, exclusive. The current version is set to 9999-12-31. Column of type date."
       - name: is_current
         description: "True for the latest version of the customer, false for closed versions. Column of type boolean."
+  - name: int_customers_base
+    columns:
+      - name: customer_id
+        description: "Column of type text."
+      - name: customer_name
+        description: "Column of type text."
+      - name: segment
+        description: "Column of type text."
   - name: customers_snapshot
     columns:
       - name: customer_id

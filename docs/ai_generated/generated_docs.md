@@ -123,17 +123,6 @@ _Generated only from manifest.json facts. Review before use._
 | `discount` | Discount rate applied to the order line (for example 0.20). Non-additive: never sum it. Column of type double precision. |
 | `profit` | Profit of the order line, negative when the line loses money. Additive measure. Column of type double precision. |
 
-## int_customers_base
-
-| Column | Description |
-|---|---|
-| `customer_id` | Column of type text. |
-| `customer_name` | Column of type text. |
-| `segment` | Column of type text. |
-| `city` | Column of type text. |
-| `state` | Column of type text. |
-| `region` | Column of type text. |
-
 ## dim_customer
 
 | Column | Description |
@@ -145,6 +134,14 @@ _Generated only from manifest.json facts. Review before use._
 | `valid_from` | Start date of this version. The first version of each customer is set to 1900-01-01. Column of type date. |
 | `valid_to` | End date of this version, exclusive. The current version is set to 9999-12-31. Column of type date. |
 | `is_current` | True for the latest version of the customer, false for closed versions. Column of type boolean. |
+
+## int_customers_base
+
+| Column | Description |
+|---|---|
+| `customer_id` | Column of type text. |
+| `customer_name` | Column of type text. |
+| `segment` | Column of type text. |
 
 ## customers_snapshot
 
