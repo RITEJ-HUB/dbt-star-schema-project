@@ -1,6 +1,62 @@
 version: 2
 
 models:
+  - name: int_customers_base
+    columns:
+      - name: customer_id
+        description: "Column of type text."
+      - name: customer_name
+        description: "Column of type text."
+      - name: segment
+        description: "Column of type text."
+  - name: dim_customer
+    columns:
+      - name: customer_key
+        description: "Surrogate key of one customer version: md5 of customer_id and dbt_valid_from. Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
+      - name: customer_id
+        description: "Business key of the customer, taken from the source (Customer ID). Column of type text."
+      - name: customer_name
+        description: "Customer full name from the source. Column of type text."
+      - name: segment
+        description: "Customer segment (Consumer, Corporate or Home Office). This is the attribute tracked by the snapshot. Column of type text."
+      - name: valid_from
+        description: "Start date of this version. The first version of each customer is set to 1900-01-01. Column of type date."
+      - name: valid_to
+        description: "End date of this version, exclusive. The current version is set to 9999-12-31. Column of type date."
+      - name: is_current
+        description: "True for the latest version of the customer, false for closed versions. Column of type boolean."
+  - name: dim_geography
+    columns:
+      - name: geography_key
+        description: "Surrogate key: md5 of country, state, city, postal_code and region. Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
+      - name: country
+        description: "Country of the order. Column of type text."
+      - name: state
+        description: "State of the order. Column of type text."
+      - name: city
+        description: "City of the order. Column of type text."
+      - name: postal_code
+        description: "Postal code of the order, kept as text. Column of type text."
+      - name: region
+        description: "Sales region of the order. Column of type text."
+  - name: dim_product
+    columns:
+      - name: product_key
+        description: "Surrogate key: md5 of product_id and product_name. Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
+      - name: product_id
+        description: "Product ID from the source. Not unique on its own. Column of type text."
+      - name: product_name
+        description: "Product name from the source. Column of type text."
+      - name: category
+        description: "Product category. Column of type text."
+      - name: sub_category
+        description: "Product sub-category. Column of type text."
+  - name: dim_ship_mode
+    columns:
+      - name: ship_mode_key
+        description: "Surrogate key: md5 of ship_mode. Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
+      - name: ship_mode
+        description: "Shipping mode name (for example Same Day, First Class, Second Class, Standard Class). Column of type text."
   - name: data_quality_superstore
     columns:
       - name: total_lignes
@@ -59,6 +115,28 @@ models:
         description: "Column of type double precision."
       - name: profit
         description: "Column of type double precision."
+  - name: customers_snapshot
+    columns:
+      - name: customer_id
+        description: "Column of type text."
+      - name: customer_name
+        description: "Column of type text."
+      - name: segment
+        description: "Column of type text."
+      - name: city
+        description: "Column of type text."
+      - name: state
+        description: "Column of type text."
+      - name: region
+        description: "Column of type text."
+      - name: dbt_scd_id
+        description: "Column of type text."
+      - name: dbt_updated_at
+        description: "Column of type timestamp without time zone."
+      - name: dbt_valid_from
+        description: "Column of type timestamp without time zone."
+      - name: dbt_valid_to
+        description: "Column of type timestamp without time zone."
   - name: raw_superstore
     columns:
       - name: Row ID
@@ -103,12 +181,6 @@ models:
         description: "Column of type double precision."
       - name: Profit
         description: "Column of type double precision."
-  - name: dim_ship_mode
-    columns:
-      - name: ship_mode_key
-        description: "Surrogate key: md5 of ship_mode. Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
-      - name: ship_mode
-        description: "Shipping mode name (for example Same Day, First Class, Second Class, Standard Class). Column of type text."
   - name: dim_date
     columns:
       - name: date_key
@@ -127,32 +199,6 @@ models:
         description: "Day of the month. Column of type integer."
       - name: day_name
         description: "Day of the week name. Column of type text."
-  - name: dim_product
-    columns:
-      - name: product_key
-        description: "Surrogate key: md5 of product_id and product_name. Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
-      - name: product_id
-        description: "Product ID from the source. Not unique on its own. Column of type text."
-      - name: product_name
-        description: "Product name from the source. Column of type text."
-      - name: category
-        description: "Product category. Column of type text."
-      - name: sub_category
-        description: "Product sub-category. Column of type text."
-  - name: dim_geography
-    columns:
-      - name: geography_key
-        description: "Surrogate key: md5 of country, state, city, postal_code and region. Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
-      - name: country
-        description: "Country of the order. Column of type text."
-      - name: state
-        description: "State of the order. Column of type text."
-      - name: city
-        description: "City of the order. Column of type text."
-      - name: postal_code
-        description: "Postal code of the order, kept as text. Column of type text."
-      - name: region
-        description: "Sales region of the order. Column of type text."
   - name: fct_sales
     columns:
       - name: row_id
@@ -179,49 +225,3 @@ models:
         description: "Discount rate applied to the order line (for example 0.20). Non-additive: never sum it. Column of type double precision."
       - name: profit
         description: "Profit of the order line, negative when the line loses money. Additive measure. Column of type double precision."
-  - name: dim_customer
-    columns:
-      - name: customer_key
-        description: "Surrogate key of one customer version: md5 of customer_id and dbt_valid_from. Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
-      - name: customer_id
-        description: "Business key of the customer, taken from the source (Customer ID). Column of type text."
-      - name: customer_name
-        description: "Customer full name from the source. Column of type text."
-      - name: segment
-        description: "Customer segment (Consumer, Corporate or Home Office). This is the attribute tracked by the snapshot. Column of type text."
-      - name: valid_from
-        description: "Start date of this version. The first version of each customer is set to 1900-01-01. Column of type date."
-      - name: valid_to
-        description: "End date of this version, exclusive. The current version is set to 9999-12-31. Column of type date."
-      - name: is_current
-        description: "True for the latest version of the customer, false for closed versions. Column of type boolean."
-  - name: int_customers_base
-    columns:
-      - name: customer_id
-        description: "Column of type text."
-      - name: customer_name
-        description: "Column of type text."
-      - name: segment
-        description: "Column of type text."
-  - name: customers_snapshot
-    columns:
-      - name: customer_id
-        description: "Column of type text."
-      - name: customer_name
-        description: "Column of type text."
-      - name: segment
-        description: "Column of type text."
-      - name: city
-        description: "Column of type text."
-      - name: state
-        description: "Column of type text."
-      - name: region
-        description: "Column of type text."
-      - name: dbt_scd_id
-        description: "Column of type text."
-      - name: dbt_updated_at
-        description: "Column of type timestamp without time zone."
-      - name: dbt_valid_from
-        description: "Column of type timestamp without time zone."
-      - name: dbt_valid_to
-        description: "Column of type timestamp without time zone."
