@@ -13,32 +13,6 @@ _Generated only from manifest.json facts. Review before use._
 | `profits_nuls` | Column of type bigint. |
 | `lignes_incompletes` | Column of type bigint. |
 
-## stg_superstore
-
-| Column | Description |
-|---|---|
-| `row_id` | Unique row identifier Column of type integer. Must never be empty (not_null test). Each value must appear only once (unique test). |
-| `order_id` | Column of type text. Must never be empty (not_null test). |
-| `order_date` | Column of type date. Must never be empty (not_null test). |
-| `customer_id` | Column of type text. Must never be empty (not_null test). |
-| `product_id` | Column of type text. Must never be empty (not_null test). |
-| `segment` | Column of type text. Checked by the accepted_values test. |
-| `ship_mode` | Column of type text. Checked by the accepted_values test. |
-| `region` | Column of type text. Checked by the accepted_values test. |
-| `sales` | Column of type double precision. |
-| `quantity` | Column of type integer. |
-| `ship_date` | Column of type date. |
-| `customer_name` | Column of type text. |
-| `country` | Column of type text. |
-| `city` | Column of type text. |
-| `state` | Column of type text. |
-| `postal_code` | Column of type text. |
-| `category` | Column of type text. |
-| `sub_category` | Column of type text. |
-| `product_name` | Column of type text. |
-| `discount` | Column of type double precision. |
-| `profit` | Column of type double precision. |
-
 ## raw_superstore
 
 | Column | Description |
@@ -72,19 +46,6 @@ _Generated only from manifest.json facts. Review before use._
 | `ship_mode_key` | Surrogate key: md5 of ship_mode. Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test). |
 | `ship_mode` | Shipping mode name (for example Same Day, First Class, Second Class, Standard Class). Column of type text. |
 
-## dim_date
-
-| Column | Description |
-|---|---|
-| `date_key` | Surrogate key as an integer in YYYYMMDD format. Column of type integer. Must never be empty (not_null test). Each value must appear only once (unique test). |
-| `full_date` | Calendar date. Column of type date. |
-| `year` | Calendar year. Column of type integer. |
-| `quarter` | Calendar quarter (1 to 4). Column of type integer. |
-| `month` | Month number (1 to 12). Column of type integer. |
-| `month_name` | Month name. Column of type text. |
-| `day` | Day of the month. Column of type integer. |
-| `day_name` | Day of the week name. Column of type text. |
-
 ## dim_product
 
 | Column | Description |
@@ -105,23 +66,6 @@ _Generated only from manifest.json facts. Review before use._
 | `city` | City of the order. Column of type text. |
 | `postal_code` | Postal code of the order, kept as text. Column of type text. |
 | `region` | Sales region of the order. Column of type text. |
-
-## fct_sales
-
-| Column | Description |
-|---|---|
-| `row_id` | Identifier of the order line in the source. Defines the grain of the table. Column of type integer. Must never be empty (not_null test). Each value must appear only once (unique test). |
-| `order_id` | Order identifier from the source. Degenerate dimension: it has no dimension table. Column of type text. Must never be empty (not_null test). |
-| `customer_key` | Foreign key to dim_customer: the customer version valid on the order date. Column of type text. Must never be empty (not_null test). Every value must exist in `dim_customer`.`customer_key` (relationships test). |
-| `product_key` | Foreign key to dim_product. Column of type text. Must never be empty (not_null test). Every value must exist in `dim_product`.`product_key` (relationships test). |
-| `geography_key` | Foreign key to dim_geography. Column of type text. Must never be empty (not_null test). Every value must exist in `dim_geography`.`geography_key` (relationships test). |
-| `ship_mode_key` | Foreign key to dim_ship_mode. Column of type text. Must never be empty (not_null test). Every value must exist in `dim_ship_mode`.`ship_mode_key` (relationships test). |
-| `order_date_key` | Foreign key to dim_date, role order date. Column of type integer. Must never be empty (not_null test). Every value must exist in `dim_date`.`date_key` (relationships test). |
-| `ship_date_key` | Foreign key to dim_date, role ship date. Column of type integer. Must never be empty (not_null test). Every value must exist in `dim_date`.`date_key` (relationships test). |
-| `sales` | Sales amount of the order line. Additive measure. Column of type double precision. Must never be empty (not_null test). |
-| `quantity` | Number of units on the order line. Additive measure. Column of type integer. |
-| `discount` | Discount rate applied to the order line (for example 0.20). Non-additive: never sum it. Column of type double precision. |
-| `profit` | Profit of the order line, negative when the line loses money. Additive measure. Column of type double precision. |
 
 ## dim_customer
 
@@ -157,3 +101,59 @@ _Generated only from manifest.json facts. Review before use._
 | `dbt_updated_at` | Column of type timestamp without time zone. |
 | `dbt_valid_from` | Column of type timestamp without time zone. |
 | `dbt_valid_to` | Column of type timestamp without time zone. |
+
+## dim_date
+
+| Column | Description |
+|---|---|
+| `date_key` | Surrogate key as an integer in YYYYMMDD format. Column of type integer. Must never be empty (not_null test). Each value must appear only once (unique test). |
+| `full_date` | Calendar date. Column of type date. |
+| `year` | Calendar year. Column of type integer. |
+| `quarter` | Calendar quarter (1 to 4). Column of type integer. |
+| `month` | Month number (1 to 12). Column of type integer. |
+| `month_name` | Month name. Column of type text. |
+| `day` | Day of the month. Column of type integer. |
+| `day_name` | Day of the week name. Column of type text. |
+
+## fct_sales
+
+| Column | Description |
+|---|---|
+| `row_id` | Identifier of the order line in the source. Defines the grain of the table. Column of type integer. Must never be empty (not_null test). Each value must appear only once (unique test). |
+| `order_id` | Order identifier from the source. Degenerate dimension: it has no dimension table. Column of type text. Must never be empty (not_null test). |
+| `customer_key` | Foreign key to dim_customer: the customer version valid on the order date. Column of type text. Must never be empty (not_null test). Every value must exist in `dim_customer`.`customer_key` (relationships test). |
+| `product_key` | Foreign key to dim_product. Column of type text. Must never be empty (not_null test). Every value must exist in `dim_product`.`product_key` (relationships test). |
+| `geography_key` | Foreign key to dim_geography. Column of type text. Must never be empty (not_null test). Every value must exist in `dim_geography`.`geography_key` (relationships test). |
+| `ship_mode_key` | Foreign key to dim_ship_mode. Column of type text. Must never be empty (not_null test). Every value must exist in `dim_ship_mode`.`ship_mode_key` (relationships test). |
+| `order_date_key` | Foreign key to dim_date, role order date. Column of type integer. Must never be empty (not_null test). Every value must exist in `dim_date`.`date_key` (relationships test). |
+| `ship_date_key` | Foreign key to dim_date, role ship date. Column of type integer. Must never be empty (not_null test). Every value must exist in `dim_date`.`date_key` (relationships test). |
+| `sales` | Sales amount of the order line. Additive measure. Column of type double precision. Must never be empty (not_null test). |
+| `quantity` | Number of units on the order line. Additive measure. Column of type integer. |
+| `discount` | Discount rate applied to the order line (for example 0.20). Non-additive: never sum it. Column of type double precision. |
+| `profit` | Profit of the order line, negative when the line loses money. Additive measure. Column of type double precision. |
+
+## stg_superstore
+
+| Column | Description |
+|---|---|
+| `row_id` | Unique row identifier Column of type integer. Must never be empty (not_null test). Each value must appear only once (unique test). |
+| `order_id` | Column of type text. Must never be empty (not_null test). |
+| `order_date` | Column of type date. Must never be empty (not_null test). |
+| `customer_id` | Column of type text. Must never be empty (not_null test). |
+| `product_id` | Column of type text. Must never be empty (not_null test). |
+| `segment` | Column of type text. Checked by the accepted_values test. |
+| `ship_mode` | Column of type text. Checked by the accepted_values test. |
+| `region` | Column of type text. Checked by the accepted_values test. |
+| `sales` | Column of type double precision. |
+| `quantity` | Column of type integer. |
+| `ship_date` | Column of type date. |
+| `customer_name` | Column of type text. |
+| `country` | Column of type text. |
+| `city` | Column of type text. |
+| `state` | Column of type text. |
+| `postal_code` | Column of type text. |
+| `category` | Column of type text. |
+| `sub_category` | Column of type text. |
+| `product_name` | Column of type text. |
+| `discount` | Column of type double precision. |
+| `profit` | Column of type double precision. |
