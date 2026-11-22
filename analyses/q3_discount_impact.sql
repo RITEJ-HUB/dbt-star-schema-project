@@ -1,6 +1,13 @@
-select f.discount, count(*) as order_lines, round(sum(f.sales), 2) as total_sales,
-       round(sum(f.profit), 2) as total_profit,
-       round(100 * sum(f.profit) / sum(f.sales), 1) as profit_margin_pct
-from {{ ref('fct_sales') }} f
-group by f.discount
-order by f.discount
+
+SELECT
+    f.discount,
+    COUNT(*) AS order_lines,
+    ROUND(SUM(f.sales)::numeric, 2) AS total_sales,
+    ROUND(SUM(f.profit)::numeric, 2) AS total_profit,
+    ROUND(
+        (100.0 * SUM(f.profit) / NULLIF(SUM(f.sales), 0))::numeric,
+        1
+    ) AS profit_margin_pct
+FROM {{ ref('fct_sales') }} f
+GROUP BY f.discount
+ORDER BY f.discount;

@@ -1,96 +1,14 @@
 version: 2
 
 models:
-  - name: data_quality_superstore
+  - name: int_customers_base
     columns:
-      - name: total_lignes
-        description: "Column of type bigint."
-      - name: sales_nulles
-        description: "Column of type bigint."
-      - name: quantites_nulles
-        description: "Column of type bigint."
-      - name: remises_nulles
-        description: "Column of type bigint."
-      - name: profits_nuls
-        description: "Column of type bigint."
-      - name: lignes_incompletes
-        description: "Column of type bigint."
-  - name: raw_superstore
-    columns:
-      - name: Row ID
-        description: "Column of type integer."
-      - name: Order ID
+      - name: customer_id
         description: "Column of type text."
-      - name: Order Date
+      - name: customer_name
         description: "Column of type text."
-      - name: Ship Date
+      - name: segment
         description: "Column of type text."
-      - name: Ship Mode
-        description: "Column of type text."
-      - name: Customer ID
-        description: "Column of type text."
-      - name: Customer Name
-        description: "Column of type text."
-      - name: Segment
-        description: "Column of type text."
-      - name: Country
-        description: "Column of type text."
-      - name: City
-        description: "Column of type text."
-      - name: State
-        description: "Column of type text."
-      - name: Postal Code
-        description: "Column of type integer."
-      - name: Region
-        description: "Column of type text."
-      - name: Product ID
-        description: "Column of type text."
-      - name: Category
-        description: "Column of type text."
-      - name: Sub-Category
-        description: "Column of type text."
-      - name: Product Name
-        description: "Column of type text."
-      - name: Sales
-        description: "Column of type double precision."
-      - name: Quantity
-        description: "Column of type integer."
-      - name: Discount
-        description: "Column of type double precision."
-      - name: Profit
-        description: "Column of type double precision."
-  - name: dim_ship_mode
-    columns:
-      - name: ship_mode_key
-        description: "Surrogate key: md5 of ship_mode. Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
-      - name: ship_mode
-        description: "Shipping mode name (for example Same Day, First Class, Second Class, Standard Class). Column of type text."
-  - name: dim_product
-    columns:
-      - name: product_key
-        description: "Surrogate key: md5 of product_id and product_name. Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
-      - name: product_id
-        description: "Product ID from the source. Not unique on its own. Column of type text."
-      - name: product_name
-        description: "Product name from the source. Column of type text."
-      - name: category
-        description: "Product category. Column of type text."
-      - name: sub_category
-        description: "Product sub-category. Column of type text."
-  - name: dim_geography
-    columns:
-      - name: geography_key
-        description: "Surrogate key: md5 of country, state, city, postal_code and region. Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
-      - name: country
-        description: "Country of the order. Column of type text."
-      - name: state
-        description: "State of the order. Column of type text."
-      - name: city
-        description: "City of the order. Column of type text."
-      - name: postal_code
-        description: "Postal code of the order, kept as text. Column of type text."
-      - name: region
-        description: "Sales region of the order. Column of type text."
   - name: dim_customer
     columns:
       - name: customer_key
@@ -107,80 +25,52 @@ models:
         description: "End date of this version, exclusive. The current version is set to 9999-12-31. Column of type date."
       - name: is_current
         description: "True for the latest version of the customer, false for closed versions. Column of type boolean."
-  - name: int_customers_base
+  - name: dim_geography
     columns:
-      - name: customer_id
-        description: "Column of type text."
-      - name: customer_name
-        description: "Column of type text."
-      - name: segment
-        description: "Column of type text."
-  - name: customers_snapshot
-    columns:
-      - name: customer_id
-        description: "Column of type text."
-      - name: customer_name
-        description: "Column of type text."
-      - name: segment
-        description: "Column of type text."
-      - name: city
-        description: "Column of type text."
-      - name: state
-        description: "Column of type text."
-      - name: region
-        description: "Column of type text."
-      - name: dbt_scd_id
-        description: "Column of type text."
-      - name: dbt_updated_at
-        description: "Column of type timestamp without time zone."
-      - name: dbt_valid_from
-        description: "Column of type timestamp without time zone."
-      - name: dbt_valid_to
-        description: "Column of type timestamp without time zone."
-  - name: dim_date
-    columns:
-      - name: date_key
-        description: "Surrogate key as an integer in YYYYMMDD format. Column of type integer. Must never be empty (not_null test). Each value must appear only once (unique test)."
-      - name: full_date
-        description: "Calendar date. Column of type date."
-      - name: year
-        description: "Calendar year. Column of type integer."
-      - name: quarter
-        description: "Calendar quarter (1 to 4). Column of type integer."
-      - name: month
-        description: "Month number (1 to 12). Column of type integer."
-      - name: month_name
-        description: "Month name. Column of type text."
-      - name: day
-        description: "Day of the month. Column of type integer."
-      - name: day_name
-        description: "Day of the week name. Column of type text."
-  - name: fct_sales
-    columns:
-      - name: row_id
-        description: "Identifier of the order line in the source. Defines the grain of the table. Column of type integer. Must never be empty (not_null test). Each value must appear only once (unique test)."
-      - name: order_id
-        description: "Order identifier from the source. Degenerate dimension: it has no dimension table. Column of type text. Must never be empty (not_null test)."
-      - name: customer_key
-        description: "Foreign key to dim_customer: the customer version valid on the order date. Column of type text. Must never be empty (not_null test). Every value must exist in `dim_customer`.`customer_key` (relationships test)."
-      - name: product_key
-        description: "Foreign key to dim_product. Column of type text. Must never be empty (not_null test). Every value must exist in `dim_product`.`product_key` (relationships test)."
       - name: geography_key
-        description: "Foreign key to dim_geography. Column of type text. Must never be empty (not_null test). Every value must exist in `dim_geography`.`geography_key` (relationships test)."
+        description: "Surrogate key: md5 of country, state, city, postal_code and region. Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
+      - name: country
+        description: "Country of the order. Column of type text."
+      - name: state
+        description: "State of the order. Column of type text."
+      - name: city
+        description: "City of the order. Column of type text."
+      - name: postal_code
+        description: "Postal code of the order, kept as text. Column of type text."
+      - name: region
+        description: "Sales region of the order. Column of type text."
+  - name: dim_product
+    columns:
+      - name: product_key
+        description: "Surrogate key: md5 of product_id and product_name. Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
+      - name: product_id
+        description: "Product ID from the source. Not unique on its own. Column of type text."
+      - name: product_name
+        description: "Product name from the source. Column of type text."
+      - name: category
+        description: "Product category. Column of type text."
+      - name: sub_category
+        description: "Product sub-category. Column of type text."
+  - name: dim_ship_mode
+    columns:
       - name: ship_mode_key
-        description: "Foreign key to dim_ship_mode. Column of type text. Must never be empty (not_null test). Every value must exist in `dim_ship_mode`.`ship_mode_key` (relationships test)."
-      - name: order_date_key
-        description: "Foreign key to dim_date, role order date. Column of type integer. Must never be empty (not_null test). Every value must exist in `dim_date`.`date_key` (relationships test)."
-      - name: ship_date_key
-        description: "Foreign key to dim_date, role ship date. Column of type integer. Must never be empty (not_null test). Every value must exist in `dim_date`.`date_key` (relationships test)."
-      - name: sales
-        description: "Sales amount of the order line. Additive measure. Column of type double precision. Must never be empty (not_null test)."
-      - name: quantity
-        description: "Number of units on the order line. Additive measure. Column of type integer."
-      - name: discount
-        description: "Discount rate applied to the order line (for example 0.20). Non-additive: never sum it. Column of type double precision."
-      - name: profit
-        description: "Profit of the order line, negative when the line loses money. Additive measure. Column of type double precision."
+        description: "Surrogate key: md5 of ship_mode. Column of type text. Must never be empty (not_null test). Each value must appear only once (unique test)."
+      - name: ship_mode
+        description: "Shipping mode name (for example Same Day, First Class, Second Class, Standard Class). Column of type text."
+  - name: data_quality_superstore
+    columns:
+      - name: total_lignes
+        description: "Column of type bigint."
+      - name: sales_nulles
+        description: "Column of type bigint."
+      - name: quantites_nulles
+        description: "Column of type bigint."
+      - name: remises_nulles
+        description: "Column of type bigint."
+      - name: profits_nuls
+        description: "Column of type bigint."
+      - name: lignes_incompletes
+        description: "Column of type bigint."
   - name: stg_superstore
     columns:
       - name: row_id
@@ -225,3 +115,113 @@ models:
         description: "Column of type double precision."
       - name: profit
         description: "Column of type double precision."
+  - name: customers_snapshot
+    columns:
+      - name: customer_id
+        description: "Column of type text."
+      - name: customer_name
+        description: "Column of type text."
+      - name: segment
+        description: "Column of type text."
+      - name: city
+        description: "Column of type text."
+      - name: state
+        description: "Column of type text."
+      - name: region
+        description: "Column of type text."
+      - name: dbt_scd_id
+        description: "Column of type text."
+      - name: dbt_updated_at
+        description: "Column of type timestamp without time zone."
+      - name: dbt_valid_from
+        description: "Column of type timestamp without time zone."
+      - name: dbt_valid_to
+        description: "Column of type timestamp without time zone."
+  - name: raw_superstore
+    columns:
+      - name: Row ID
+        description: "Column of type integer."
+      - name: Order ID
+        description: "Column of type text."
+      - name: Order Date
+        description: "Column of type text."
+      - name: Ship Date
+        description: "Column of type text."
+      - name: Ship Mode
+        description: "Column of type text."
+      - name: Customer ID
+        description: "Column of type text."
+      - name: Customer Name
+        description: "Column of type text."
+      - name: Segment
+        description: "Column of type text."
+      - name: Country
+        description: "Column of type text."
+      - name: City
+        description: "Column of type text."
+      - name: State
+        description: "Column of type text."
+      - name: Postal Code
+        description: "Column of type integer."
+      - name: Region
+        description: "Column of type text."
+      - name: Product ID
+        description: "Column of type text."
+      - name: Category
+        description: "Column of type text."
+      - name: Sub-Category
+        description: "Column of type text."
+      - name: Product Name
+        description: "Column of type text."
+      - name: Sales
+        description: "Column of type double precision."
+      - name: Quantity
+        description: "Column of type integer."
+      - name: Discount
+        description: "Column of type double precision."
+      - name: Profit
+        description: "Column of type double precision."
+  - name: dim_date
+    columns:
+      - name: date_key
+        description: "Surrogate key as an integer in YYYYMMDD format. Column of type integer. Must never be empty (not_null test). Each value must appear only once (unique test)."
+      - name: full_date
+        description: "Calendar date. Column of type date."
+      - name: year
+        description: "Calendar year. Column of type integer."
+      - name: quarter
+        description: "Calendar quarter (1 to 4). Column of type integer."
+      - name: month
+        description: "Month number (1 to 12). Column of type integer."
+      - name: month_name
+        description: "Month name. Column of type text."
+      - name: day
+        description: "Day of the month. Column of type integer."
+      - name: day_name
+        description: "Day of the week name. Column of type text."
+  - name: fct_sales
+    columns:
+      - name: row_id
+        description: "Identifier of the order line in the source. Defines the grain of the table. Column of type integer. Must never be empty (not_null test). Each value must appear only once (unique test)."
+      - name: order_id
+        description: "Order identifier from the source. Degenerate dimension: it has no dimension table. Column of type text. Must never be empty (not_null test)."
+      - name: customer_key
+        description: "Foreign key to dim_customer: the customer version valid on the order date. Column of type text. Must never be empty (not_null test). Every value must exist in `dim_customer`.`customer_key` (relationships test)."
+      - name: product_key
+        description: "Foreign key to dim_product. Column of type text. Must never be empty (not_null test). Every value must exist in `dim_product`.`product_key` (relationships test)."
+      - name: geography_key
+        description: "Foreign key to dim_geography. Column of type text. Must never be empty (not_null test). Every value must exist in `dim_geography`.`geography_key` (relationships test)."
+      - name: ship_mode_key
+        description: "Foreign key to dim_ship_mode. Column of type text. Must never be empty (not_null test). Every value must exist in `dim_ship_mode`.`ship_mode_key` (relationships test)."
+      - name: order_date_key
+        description: "Foreign key to dim_date, role order date. Column of type integer. Must never be empty (not_null test). Every value must exist in `dim_date`.`date_key` (relationships test)."
+      - name: ship_date_key
+        description: "Foreign key to dim_date, role ship date. Column of type integer. Must never be empty (not_null test). Every value must exist in `dim_date`.`date_key` (relationships test)."
+      - name: sales
+        description: "Sales amount of the order line. Additive measure. Column of type double precision. Must never be empty (not_null test)."
+      - name: quantity
+        description: "Number of units on the order line. Additive measure. Column of type integer."
+      - name: discount
+        description: "Discount rate applied to the order line (for example 0.20). Non-additive: never sum it. Column of type double precision."
+      - name: profit
+        description: "Profit of the order line, negative when the line loses money. Additive measure. Column of type double precision."
