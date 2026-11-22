@@ -1,4 +1,3 @@
-
 {% snapshot customers_snapshot %}
 
 {{
@@ -6,11 +5,10 @@
         target_schema='snapshots',
         unique_key='customer_id',
         strategy='check',
-        check_cols=['segment', 'city']
-    )
+        check_cols=['segment']    )
 }}
 
 SELECT *
-FROM {{ ref('customers_base') }}
+FROM {{ ref('int_customers_base') }}
 
 {% endsnapshot %}

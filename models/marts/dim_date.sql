@@ -4,12 +4,12 @@
 with bounds as (
     select
         least(
-            min(to_date(order_date, 'MM/DD/YYYY')),
-            min(to_date(ship_date, 'MM/DD/YYYY'))
+            min(order_date),
+            min(ship_date)
         ) as d_min,
         greatest(
-            max(to_date(order_date, 'MM/DD/YYYY')),
-            max(to_date(ship_date, 'MM/DD/YYYY'))
+            max(order_date),
+            max(ship_date)
         ) as d_max
     from {{ ref('stg_superstore') }}
 ),
